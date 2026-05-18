@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cargo build *)",
+      "PowerShell(cargo build *)",
+      "PowerShell(cargo test *)"
+    ]
+  }
+}

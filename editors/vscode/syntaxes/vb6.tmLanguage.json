@@ -1,0 +1,184 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "VB6 / VBA",
+  "scopeName": "source.vb6",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#declarations"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#functions"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.apostrophe.vb6",
+          "match": "'[^\\n\\r]*$"
+        },
+        {
+          "name": "comment.line.rem.vb6",
+          "match": "(?i)\\bRem\\b[^\\n\\r]*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.vb6",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.quote.vb6",
+              "match": "\"\""
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.vb6",
+          "match": "(?i)\\b&H[0-9A-F]+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.vb6",
+          "match": "\\b\\d+(?:\\.\\d+)?\\b"
+        },
+        {
+          "name": "constant.other.date.vb6",
+          "match": "#[^#\\r\\n]+#"
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "name": "meta.declaration.procedure.vb6",
+          "match": "(?i)\\b(?:Public|Private|Friend|Static)?\\s*(Sub|Function|Property\\s+Get|Property\\s+Let|Property\\s+Set)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.function.vb6"
+            },
+            "2": {
+              "name": "entity.name.function.vb6"
+            }
+          }
+        },
+        {
+          "name": "meta.declaration.external.vb6",
+          "match": "(?i)\\bDeclare\\s+(Sub|Function)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s+Lib\\s+(\"[^\"]+\")",
+          "captures": {
+            "1": {
+              "name": "storage.type.function.vb6"
+            },
+            "2": {
+              "name": "entity.name.function.vb6"
+            },
+            "3": {
+              "name": "string.quoted.double.vb6"
+            }
+          }
+        },
+        {
+          "name": "meta.declaration.type.vb6",
+          "match": "(?i)\\b(Class|Type|Enum)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.class.vb6"
+            },
+            "2": {
+              "name": "entity.name.type.vb6"
+            }
+          }
+        },
+        {
+          "name": "meta.declaration.variable.vb6",
+          "match": "(?i)\\b(?:Dim|Private|Public|Friend|Static|Const)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "variable.other.definition.vb6"
+            }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.conditional.vb6",
+          "match": "(?i)\\b(?:If|Then|Else|ElseIf|End If|Select Case|Case|Case Else|For|Each|Next|Do|Loop|While|Wend|Until|To|Step|With|End With|GoTo|GoSub|Return|Resume|Exit|On Error|RaiseEvent)\\b"
+        },
+        {
+          "name": "keyword.other.declaration.vb6",
+          "match": "(?i)\\b(?:Option Explicit|As|ByRef|ByVal|Optional|Set|New|ReDim|Preserve|Implements|WithEvents|Alias|Lib|Let|Get)\\b"
+        },
+        {
+          "name": "storage.modifier.vb6",
+          "match": "(?i)\\b(?:Public|Private|Friend|Static)\\b"
+        },
+        {
+          "name": "storage.type.builtin.vb6",
+          "match": "(?i)\\b(?:Integer|Long|Single|Double|Currency|Decimal|Date|String|Boolean|Variant|Object|Byte)\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.vb6",
+          "match": "(?i)\\b(?:True|False|Nothing|Null|Empty)\\b"
+        },
+        {
+          "name": "constant.language.preprocessor.vb6",
+          "match": "(?i)#(?:If|Else|ElseIf|End If|Const)\\b"
+        },
+        {
+          "name": "constant.language.vba.vb6",
+          "match": "(?i)\\bvb[A-Za-z0-9_]+\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.vb6",
+          "match": "(?i)\\b(?:And|Or|Not|Mod|Xor|Is)\\b|<=|>=|<>|=|<|>|\\+|-|\\*|/|\\\\|&"
+        },
+        {
+          "name": "punctuation.separator.vb6",
+          "match": "[:,.]|\\(|\\)"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "support.function.intrinsic.vb6",
+          "match": "(?i)\\b(?:Abs|Array|Asc|CBool|CByte|CCur|CDate|CDec|CDbl|CInt|CLng|Cos|CStr|CSng|CVar|CVErr|Date|DateAdd|DateDiff|DatePart|DateSerial|DateValue|Debug\\.Assert|Debug\\.Print|Environ|EOF|Err|FileLen|Format|FormatCurrency|FormatDateTime|FormatNumber|FormatPercent|FreeFile|Hex|Hour|IIf|Input|InputBox|InStr|Int|IsArray|IsDate|IsEmpty|IsError|IsMissing|IsNull|IsNumeric|IsObject|Join|LBound|LCase|Left\\$?|Len\\$?|Log|LTrim|Mid\\$?|Minute|Month|MsgBox|Now|Oct|Open|Print|Put|Replace|RGB|Right\\$?|Rnd|RTrim|Second|Seek|Shell|Sin|Space|Split|Sqr|Str|StrComp|StrConv|StrReverse|String\\$?|Tan|Time|TimeSerial|TimeValue|Trim|TypeName|UBound|UCase|Val|VarType|Weekday|WeekdayName|Write|Year)\\b"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "name": "vb6-vba-lsp",
+  "displayName": "VB6 / VBA LSP",
+  "description": "VS Code client for the VB6/VBA language server in this repository.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "UNLICENSED",
+  "files": [
+    "dist/**",
+    "language-configuration.json",
+    "syntaxes/**",
+    "README.md",
+    "LICENSE.md",
+    "package.json"
+  ],
+  "engines": {
+    "vscode": "^1.89.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:vb6",
+    "onCommand:vb6Lsp.restartLanguageServer"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configurationDefaults": {
+      "[vb6]": {
+        "editor.hover.sticky": true
+      }
+    },
+    "languages": [
+      {
+        "id": "vb6",
+        "aliases": [
+          "VB6",
+          "VBA",
+          "Visual Basic 6",
+          "Visual Basic for Applications"
+        ],
+        "extensions": [
+          ".bas",
+          ".cls",
+          ".frm",
+          ".ctl",
+          ".dob"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "vb6",
+        "scopeName": "source.vb6",
+        "path": "./syntaxes/vb6.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "vb6Lsp.restartLanguageServer",
+        "title": "VB6 / VBA: Restart Language Server"
+      }
+    ],
+    "configuration": {
+      "title": "VB6 / VBA LSP",
+      "properties": {
+        "vb6Lsp.server.path": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Absolute or workspace-relative path to the `vba_lsp` executable. When empty, the extension looks for `target/debug/vba_lsp(.exe)`, `target/release/vba_lsp(.exe)`, then `vba_lsp` on PATH."
+        },
+        "vb6Lsp.server.args": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "markdownDescription": "Additional command-line arguments passed to the language server."
+        },
+        "vb6Lsp.server.cwd": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Optional working directory for the language server process. When empty, the first workspace folder is used if available."
+        },
+        "vb6Lsp.server.useCargoRun": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Launch the language server through `cargo run --bin vba_lsp` instead of a prebuilt executable. Useful while developing this repository."
+        },
+        "vb6Lsp.trace.server": {
+          "type": "string",
+          "default": "off",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "markdownDescription": "Trace level forwarded to the VS Code language client."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "check": "node --check extension.js",
+    "build": "esbuild extension.js --bundle --platform=node --format=cjs --target=node18 --external:vscode --outfile=dist/extension.js",
+    "package": "npm run build && vsce package"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.9.1",
+    "esbuild": "^0.25.4"
+  }
+}

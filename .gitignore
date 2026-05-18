@@ -1,0 +1,10 @@
+/target
+/tmp_tests
+/editors/vscode/node_modules
+/editors/vscode/.npm-cache
+/.claude
+CLAUDE.md
+*.csv
+*.xls*
+*.txt
+*.lock
